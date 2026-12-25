@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuestro Wrapped 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#E6C17A;--gl:#F7DDA1;--i:#FAF6F0;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#061410;color:var(--i);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+#app{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+section{position:relative;height:100vh;height:100dvh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;gap:clamp(8px,1.8vh,20px);padding:48px 34px 82px;text-align:center}
+section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#f7dda12b 0 24px,transparent 60px),radial-gradient(circle at 88% 72%,#f7dda122 0 36px,transparent 90px),radial-gradient(circle at 78% 12%,#f7dda11c 0 12px,transparent 34px)}
+section>*{position:relative;max-width:100%}
+.a{background:linear-gradient(160deg,#0F3D32,#08241D 50%,#061410)}
+.b{background:linear-gradient(165deg,#9E1B2D,#6E111E 45%,#1d0a0d)}
+.c{background:linear-gradient(200deg,#6b4712,#2c2a12 40%,#08241D)}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.4rem,min(11vw,9vh),5rem);color:var(--gl)}
+h2{font-size:clamp(1.5rem,min(7vw,4.6vh),2.8rem)}
+p{font-size:clamp(.84rem,2vh,1.05rem);line-height:1.6;max-width:34rem}
+.s{font-family:var(--serif);font-style:italic;color:var(--gl)}
+.card{background:#04100c80;border:1px solid #e6c17a55;border-radius:18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.r{opacity:0;transform:translateY(24px);transition:opacity .8s var(--d,0s),transform .8s var(--d,0s)}
+.on .r{opacity:1;transform:none}
+button{font:inherit;cursor:pointer;color:var(--i)}
+button:focus-visible{outline:2px solid var(--i);outline-offset:3px}
+.btn{padding:12px 26px;border-radius:99px;border:1px solid var(--g);background:#0004;font-weight:600}
+.gold{background:linear-gradient(120deg,#F7DDA1,#E6C17A,#c99b4c);color:#1d1204}
+svg{fill:none;stroke:var(--g);stroke-width:1.2;stroke-linecap:round}
+.seal{width:clamp(90px,18vh,160px);filter:drop-shadow(0 0 14px #e6c17a99)}
+#bar{position:fixed;z-index:5;top:0;left:0;height:3px;width:100%;background:var(--gl);transform-origin:left;transform:scaleX(0)}
+#dots{position:fixed;z-index:5;right:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
+#dots button{width:22px;height:22px;background:none;border:0}
+#dots button::after{content:"";display:block;width:6px;height:6px;margin:auto;border-radius:9px;background:#e6c17a55}
+#dots button[aria-current="true"]::after{height:16px;background:var(--gl)}
+#next{position:fixed;z-index:5;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:none;border:0;font-size:.72rem;white-space:nowrap;text-shadow:0 1px 5px #000}
+#next svg{display:block;width:28px;margin:2px auto 0;animation:float 1.8s ease-in-out infinite}
+#snd{position:fixed;z-index:6;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:#061410cc;border:1px solid var(--g)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:min(100%,520px)}
+.grid div{grid-column:span 2;padding:clamp(8px,1.8vh,18px) 4px}
+.grid div:nth-child(n+4){grid-column:span 3}
+.grid b{display:block;font-size:clamp(1.5rem,5vh,2.6rem);font-weight:800;color:var(--gl);font-variant-numeric:tabular-nums}
+.grid span{font-size:.75rem}
+ol{list-style:none;width:min(100%,520px);text-align:left}
+li{display:flex;gap:14px;align-items:center;padding:clamp(5px,1.2vh,13px) 0;border-bottom:1px solid #e6c17a40}
+li>b{font-size:clamp(1.7rem,5.4vh,3rem);font-weight:800;color:var(--gl);min-width:2.1em}
+li strong{display:block;font-size:clamp(.85rem,2vh,1.1rem);line-height:1.25}
+li small{display:block;font-size:clamp(.72rem,1.6vh,.9rem);opacity:.9}
+.player{width:min(100%,340px);padding:clamp(12px,2.4vh,22px)}
+.disc{width:min(52vw,26vh,220px);display:block;margin:0 auto 10px;border-radius:50%;box-shadow:0 0 30px #e6c17a44}
+.playing .disc{animation:spin 9s linear infinite}
+.track{height:4px;background:#fff3;border-radius:4px;margin:10px 0 5px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--gl)}
+.ctl{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;font-variant-numeric:tabular-nums}
+#play{width:52px;height:52px;border-radius:50%;font-size:1.1rem}
+.eq{display:flex;gap:3px;height:22px;align-items:flex-end;justify-content:center;margin-top:6px}
+.eq i{width:4px;height:100%;background:var(--g);transform-origin:bottom;transform:scaleY(.2)}
+.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
+.iris{position:absolute!important;width:min(115vw,80vh);max-width:none!important;opacity:.3;animation:breathe 6s ease-in-out infinite}
+.orb{position:absolute!important;width:62vmin;height:62vmin;border-radius:50%;filter:blur(48px);opacity:.65;animation:drift 11s ease-in-out infinite alternate}
+.aura{list-style:none;text-align:center;text-shadow:0 2px 14px #000}
+.aura li{display:block;border:0;padding:1.4vh 0}
+.aura strong{font:italic 500 clamp(1.5rem,min(7.5vw,5vh),3rem)/1.2 var(--serif);color:var(--gl)}
+.mem{display:grid;gap:10px;width:min(100%,960px)}
+.mem article{display:flex;gap:12px;align-items:center;text-align:left;padding:clamp(10px,1.8vh,22px)}
+.mem article:nth-child(1){background:linear-gradient(135deg,#14483a,#061410)}
+.mem article:nth-child(2){background:linear-gradient(135deg,#8b1929,#2a0a10)}
+.mem article:nth-child(3){background:linear-gradient(135deg,#76531c,#1c1607)}
+.mem svg{width:clamp(58px,17vw,100px);flex:none}
+.mem h3{font-family:var(--serif);color:var(--gl);font-size:1.05rem}
+.mem p{font-size:clamp(.76rem,1.7vh,.92rem);line-height:1.45}
+.final{display:flex;flex-direction:column;gap:10px;align-items:center;width:min(100%,900px)}
+.letter{position:relative;padding:clamp(16px,3vh,34px);border:1px solid var(--g)}
+.letter p{font-family:var(--serif);font-size:clamp(.8rem,1.95vh,1.08rem);line-height:1.55}
+.letter .s{margin-top:8px}
+.letter svg{position:absolute;width:30px}
+.letter svg:nth-of-type(1){top:4px;left:4px}.letter svg:nth-of-type(2){top:4px;right:4px;transform:scaleX(-1)}
+.letter svg:nth-of-type(3){bottom:4px;left:4px;transform:scaleY(-1)}.letter svg:nth-of-type(4){bottom:4px;right:4px;transform:scale(-1)}
+.mini{padding:10px 16px;font-size:.75rem;line-height:1.6;background:linear-gradient(150deg,#9E1B2D,#0F3D32)}
+.mini b{display:block;font-size:.95rem;color:var(--gl)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(min-width:760px){.mem{grid-template-columns:repeat(3,1fr)}.mem article{flex-direction:column;text-align:center}.mem svg{width:150px}.final{flex-direction:row;flex-wrap:wrap;justify-content:center}.letter{flex:1}.mini{width:220px;aspect-ratio:9/15;display:flex;flex-direction:column;justify-content:center}.row{width:100%}}
+@keyframes float{50%{translate:0 7px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes eq{to{transform:scaleY(1)}}
+@keyframes breathe{50%{scale:1.08;opacity:.45}}
+@keyframes drift{to{translate:18vw -14vh;scale:1.25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="snd" aria-label="Activar música">♪</button>
+<nav id="dots" aria-label="Pantallas"></nav>
+<button id="next" aria-label="Ir a la siguiente pantalla">Desliza o toca para continuar<svg viewBox="0 0 24 14"><path d="M3 3l9 8 9-8"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+
+<main id="app">
+<section class="a">
+  <svg class="seal r" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="48" stroke-dasharray="1 7"/><path d="M60 18L68 52L102 60L68 68L60 102L52 68L18 60L52 52ZM38 38l44 44M82 38L38 82"/></svg>
+  <p class="r">Edición Especial · Navidad 2026</p>
+  <h1 class="r" style="--d:.15s">Nuestro Wrapped 2026</h1>
+  <p class="r" style="--d:.3s"><span data-k="el">Stefano</span> &amp; <span data-k="ella">Mariana</span> · <span class="mas">Más de 5 años</span> juntos</p>
+  <button class="btn gold r" style="--d:.45s" id="open">Abrir nuestro regalo</button>
+</section>
+
+<section class="b">
+  <h2 class="r">Nuestro amor ha durado hasta...</h2>
+  <p class="s r mas" style="font-size:clamp(1.8rem,6vh,3.4rem);line-height:1.2">Más de 5 años</p>
+  <div class="grid r" style="--d:.2s">
+    <div class="card"><b id="ua">0</b><span>Años</span></div>
+    <div class="card"><b id="ud">0</b><span>Días</span></div>
+    <div class="card"><b id="uh">0</b><span>Horas</span></div>
+    <div class="card"><b id="um">0</b><span>Minutos</span></div>
+    <div class="card"><b id="us">0</b><span>Segundos</span></div>
+  </div>
+  <p class="r" style="--d:.3s"><b id="total">0</b> segundos juntos y sumando</p>
+  <p class="s r" style="--d:.4s"><span id="frase">Más de cinco años</span> eligiéndonos... y contando cada segundo contigo.</p>
+</section>
+
+<section class="a">
+  <h2 class="r">Nuestros Top 5 Momentos</h2>
+  <ol>
+    <li class="r" style="--d:.15s"><b>01</b><div><strong>Volver a hablar primero</strong><small>El reencuentro que volvió a unir nuestros caminos.</small></div></li>
+    <li class="r" style="--d:.35s"><b>02</b><div><strong>Mi primera declaración de amor</strong><small>El día en que te pedí ser novios y comenzó esta historia.</small></div></li>
+    <li class="r" style="--d:.55s"><b>03</b><div><strong>Momentos alegres y de risa</strong><small>Cada carcajada que convirtió días simples en recuerdos eternos.</small></div></li>
+    <li class="r" style="--d:.75s"><b>04</b><div><strong>Momentos tristes donde salimos adelante</strong><small>Porque incluso en los días difíciles nos sostuvimos juntos.</small></div></li>
+    <li class="r" style="--d:.95s"><b>05</b><div><strong>Todas las fotos de amor que nos enviamos</strong><small>Cada imagen que guardo como un pedacito de nosotros.</small></div></li>
+  </ol>
+</section>
+
+<section class="b">
+  <h2 class="r">Si nuestro amor tuviera una canción...</h2>
+  <div class="card player r" style="--d:.2s">
+    <svg class="disc" viewBox="0 0 200 200" role="img" aria-label="Vinilo dorado y rojo vino"><circle cx="100" cy="100" r="99" fill="#120609"/><circle cx="100" cy="100" r="86" opacity=".4"/><circle cx="100" cy="100" r="74" opacity=".3"/><circle cx="100" cy="100" r="62" opacity=".4"/><path d="M14 100q9-22 18 0t18 0M150 100q9-22 18 0t18 0" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="#9E1B2D"/><path d="M100 68l8 24 24 8-24 8-8 24-8-24-24-8 24-8Z" fill="#F7DDA1"/><circle cx="100" cy="100" r="4" fill="#120609"/></svg>
+    <h3 class="s" id="song" style="font-size:1.5rem">Mi buen amor</h3>
+    <p id="artist">Nuestra canción</p>
+    <div class="track"><div id="fill"></div></div>
+    <div class="ctl"><span id="t0">0:00</span><button id="play" class="gold btn" style="padding:0" aria-label="Reproducir canción">▶</button><span id="t1">3:30</span></div>
+    <div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i></div>
+  </div>
+</section>
+
+<section class="c">
+  <svg class="iris" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="h"><stop offset=".15" stop-color="#2a1703"/><stop offset=".45" stop-color="#c9821f"/><stop offset=".75" stop-color="#F7DDA1" stop-opacity=".5"/><stop offset="1" stop-color="#E6C17A" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#h)" stroke="none"/><circle cx="100" cy="100" r="48" stroke-width="22" stroke-dasharray=".6 4" opacity=".6"/><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="88" stroke-dasharray="30 14"/></svg>
+  <p class="r">Algo que siempre te repito...</p>
+  <h2 class="s r" style="--d:.2s;font-size:clamp(2.6rem,min(12vw,9vh),5.5rem)">Tus ojos color miel</h2>
+  <p class="r" style="--d:.45s;text-shadow:0 1px 8px #000">Y sabes que te lo digo no por su color, sino por lo dulce que es tu mirada. Porque cada vez que me miras, todo se calma y recuerdo por qué te elijo una y otra vez.</p>
+</section>
+
+<section class="a">
+  <div class="orb" style="background:#d9a441;top:8%;left:-10%"></div>
+  <div class="orb" style="background:#b3192f;bottom:6%;right:-8%;animation-delay:-4s"></div>
+  <div class="orb" style="background:#14795c;top:38%;left:22%;animation-delay:-7s"></div>
+  <h2 class="r">El aura que nos define</h2>
+  <ul class="aura">
+    <li class="r" style="--d:.2s"><strong>Risas ·</strong><p>Risas que nos salvan el día</p></li>
+    <li class="r" style="--d:.45s"><strong>Emoción ·</strong><p>Emoción en cada paso</p></li>
+    <li class="r" style="--d:.7s"><strong>Lágrimas de felicidad</strong><p>Lágrimas de felicidad porque lo nuestro es real</p></li>
+  </ul>
+</section>
+
+<section class="b">
+  <h2 class="r">Lo que guardo en el corazón</h2>
+  <div class="mem">
+    <article class="card r" style="--d:.15s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 20L28 38L50 50L72 66L92 80M10 82L32 66L50 50L66 30L90 16M50 36l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z"/><path d="M8 20h.1M28 38h.1M72 66h.1M92 80h.1M10 82h.1M32 66h.1M66 30h.1M90 16h.1" stroke-width="5"/></svg><div><h3>El Reencuentro</h3><p>Volvimos a hablar, y una sola conversación lo cambió todo.</p></div></article>
+    <article class="card r" style="--d:.35s"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="18" width="48" height="58" rx="3" transform="rotate(-10 36 47)"/><rect x="38" y="26" width="48" height="58" rx="3" transform="rotate(8 62 55)"/><path d="M62 68C40 54 50 40 62 50C74 40 84 54 62 68M84 8v14M77 15h14"/></svg><div><h3>Las Fotos que Nos Enviamos</h3><p>No hace falta ponerlas aquí porque cada una ya vive guardada en mi memoria.</p></div></article>
+    <article class="card r" style="--d:.55s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 84V50a40 40 0 0 1 80 0v34M4 84h92M40 76c-18-10-4-24-2-36c10 12 16 28 2 36M60 76c18-10 4-24 2-36c-10 12-16 28-2 36M50 20v12M44 26h12"/></svg><div><h3>La Fuerza de los Dos</h3><p>Reímos juntos y, de la mano, superamos cualquier día difícil.</p></div></article>
+  </div>
+</section>
+
+<section class="a">
+  <div class="final">
+    <div class="card letter r">
+      <svg viewBox="0 0 30 30"><path d="M2 28V2h26M7 16V7h9M10 10l4 4"/></svg><svg viewBox="0 0 30 30"><path d="M2 28V2h26M7 16V7h9M10 10l4 4"/></svg><svg viewBox="0 0 30 30"><path d="M2 28V2h26M7 16V7h9M10 10l4 4"/></svg><svg viewBox="0 0 30 30"><path d="M2 28V2h26M7 16V7h9M10 10l4 4"/></svg>
+      <p>Feliz Navidad, <span data-k="ella">Mariana</span>. Más de cinco años después, sigo eligiendo volver a hablarte, reírme contigo y superar cualquier día difícil a tu lado. Gracias por cada foto, cada recuerdo y por seguir mirándome con esos ojos color miel que hacen que todo valga la pena. Que esta Navidad nos regale todavía más risas, emoción y lágrimas de felicidad juntos. Te amo.</p>
+      <p class="s">Con todo mi amor, <span data-k="el">Stefano</span> · Navidad 2026</p>
+    </div>
+    <div class="card mini r" style="--d:.25s"><b><span data-k="el">Stefano</span> &amp; <span data-k="ella">Mariana</span></b>+<span id="anios">5</span> años juntos · '<span id="song2">Mi buen amor</span>'<br>Risas · Emoción · Lágrimas de felicidad</div>
+    <div class="row r" style="--d:.4s"><button class="btn gold" id="party">Celebrar</button><button class="btn" id="home">Volver al inicio</button></div>
+    <p class="s" id="msg" role="status" style="width:100%"></p>
+  </div>
+</section>
+</main>
+
+<script>
+/* EDITA AQUÍ */
+const CONFIG = {
+  el: "Stefano",
+  ella: "Mariana",
+  // Formato AAAA-MM-DDTHH:MM:SS. Cambia solo esta fecha para ajustar el contador.
+  fechaInicio: "2021-06-15T00:00:00",
+  cancion: "Mi buen amor",
+  artista: "",                 // opcional
+  archivoAudio: "cancion.mp3"  // en la misma carpeta que index.html
+};
+
+const $ = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+const app = $('app'), pages = all('section'), audio = $('audio');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+all('[data-k]').forEach(e => e.textContent = CONFIG[e.dataset.k]);
+$('song').textContent = $('song2').textContent = CONFIG.cancion;
+$('artist').textContent = CONFIG.artista || 'Nuestra canción';
+
+/* Navegación */
+let current = 0;
+const go = i => app.scrollTo({top: pages[Math.max(0, Math.min(i, pages.length - 1))].offsetTop, behavior: calm ? 'auto' : 'smooth'});
+const dots = pages.map((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Ir a la pantalla ' + (i + 1));
+  b.onclick = () => go(i);
+  $('dots').appendChild(b);
+  return b;
+});
+function sync() {
+  current = Math.round(app.scrollTop / app.clientHeight);
+  $('bar').style.transform = `scaleX(${app.scrollTop / (app.scrollHeight - app.clientHeight) || 0})`;
+  dots.forEach((d, i) => d.setAttribute('aria-current', i === current));
+  $('next').hidden = current >= pages.length - 1;
+}
+app.addEventListener('scroll', sync, {passive: true});
+addEventListener('resize', () => go(current));
+addEventListener('keydown', e => {
+  const step = {ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1}[e.key];
+  if (step) { e.preventDefault(); go(current + step); }
+});
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), {root: app, threshold: .35});
+  pages.forEach(p => io.observe(p));
+} else pages.forEach(p => p.classList.add('on'));
+$('next').onclick = () => go(current + 1);
+$('home').onclick = () => go(0);
+sync();
+
+/* Contador */
+function tick() {
+  let start = new Date(CONFIG.fechaInicio);
+  if (isNaN(start)) start = new Date('2021-06-15T00:00:00');
+  const now = new Date();
+  const anniversary = n => { const d = new Date(start); d.setFullYear(start.getFullYear() + n); return d; };
+  let y = now.getFullYear() - start.getFullYear();
+  if (anniversary(y) > now) y--;
+  y = Math.max(0, y);
+  const rest = Math.max(0, Math.floor((now - anniversary(y)) / 1000));
+  $('ua').textContent = y;
+  $('ud').textContent = Math.floor(rest / 86400);
+  $('uh').textContent = Math.floor(rest / 3600) % 24;
+  $('um').textContent = Math.floor(rest / 60) % 60;
+  $('us').textContent = rest % 60;
+  $('total').textContent = Math.max(0, Math.floor((now - start) / 1000)).toLocaleString('es');
+  all('.mas').forEach(e => e.textContent = `Más de ${y} años`);
+  $('anios').textContent = y;
+  $('frase').textContent = y === 5 ? 'Más de cinco años' : `Más de ${y} años`;
+}
+tick();
+setInterval(tick, 1000);
+
+/* Música: si falta el mp3, la animación sigue en modo visual */
+let playing = false, fake = 0, last = Date.now();
+audio.src = CONFIG.archivoAudio;
+function setPlaying(on) {
+  playing = on;
+  document.body.classList.toggle('playing', on);
+  $('play').textContent = on ? '❚❚' : '▶';
+  $('snd').textContent = on ? '❚❚' : '♪';
+  $('play').setAttribute('aria-label', on ? 'Pausar canción' : 'Reproducir canción');
+  $('snd').setAttribute('aria-label', on ? 'Pausar música' : 'Activar música');
+}
+function toggle() {
+  setPlaying(!playing);
+  if (!playing) return audio.pause();
+  const p = audio.play();
+  if (p) p.catch(err => { if (err.name === 'NotAllowedError') setPlaying(false); });
+}
+$('play').onclick = $('snd').onclick = toggle;
+$('open').onclick = () => { if (!playing) toggle(); go(1); };
+const time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+setInterval(() => {
+  const now = Date.now(), real = isFinite(audio.duration) && audio.duration > 0;
+  if (playing && !real) fake = (fake + (now - last) / 1000) % 210;
+  last = now;
+  const t = real ? audio.currentTime : fake, d = real ? audio.duration : 210;
+  $('fill').style.width = t / d * 100 + '%';
+  $('t0').textContent = time(t);
+  $('t1').textContent = time(d);
+}, 250);
+
+/* Nieve y celebración */
+const cv = $('fx'), cx = cv.getContext('2d');
+let W, H, sparks = [];
+function size() {
+  W = innerWidth; H = innerHeight;
+  const r = Math.min(devicePixelRatio || 1, 2);
+  cv.width = W * r; cv.height = H * r;
+  cx.setTransform(r, 0, 0, r, 0, 0);
+}
+size();
+addEventListener('resize', size);
+const snow = Array.from({length: calm ? 0 : 55}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .5, v: Math.random() * .0009 + .0004}));
+function draw(t) {
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#FAF6F0';
+  cx.globalAlpha = .45;
+  snow.forEach(f => {
+    f.y = (f.y + f.v) % 1;
+    cx.beginPath();
+    cx.arc(f.x * W + Math.sin(t / 1400 + f.r * 9) * 12, f.y * H, f.r, 0, 7);
+    cx.fill();
+  });
+  sparks = sparks.filter(s => s.life > 0);
+  sparks.forEach(s => {
+    s.x += s.vx; s.y += s.vy; s.vy += .06; s.life -= .008;
+    cx.globalAlpha = Math.max(0, s.life);
+    cx.fillStyle = s.c;
+    cx.font = s.s + 'px serif';
+    cx.fillText(s.ch, s.x, s.y);
+  });
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+$('party').onclick = () => {
+  $('msg').textContent = `¡Feliz Navidad, ${CONFIG.ella}! ♥`;
+  if (calm) return;
+  for (let i = 0; i < 110; i++) sparks.push({
+    x: W / 2, y: H * .7, vx: (Math.random() - .5) * 9, vy: -Math.random() * 8 - 2, life: 1,
+    s: 9 + Math.random() * 13, ch: i % 3 ? '✦' : '♥', c: ['#F7DDA1', '#E6C17A', '#ff8b98'][i % 3]
+  });
+};
+</script>
+</body>
+</html>
